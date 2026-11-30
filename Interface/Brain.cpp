@@ -30,6 +30,64 @@ struct DuelContext
     std::string scriptDirectory = SCRIPT_PATH;
 };
 
+class CardDatabase {
+private:
+    sqlite3* db = nullptr;
+
+public:
+    bool Open(const std::string& path) {
+        return sqlite3_open(path.c_str(), &db) == SQLITE_OK;
+    }
+
+    std::string GetCardName(int cardId) {
+    const char* sql =
+        "SELECT name FROM texts WHERE id = ?;";
+
+    sqlite3_stmt* stmt = nullptr;
+
+    int result = sqlite3_prepare_v2(
+        db, sql, -1, &stmt, nullptr
+    );
+
+    if (result != SQLITE_OK) {
+        std::cerr << "SQL Prepare Error: "
+                  << sqlite3_errmsg(db) << std::endl;
+        return "Unknown Card";
+    }
+
+    sqlite3_bind_int(stmt, 1, cardId);
+
+    result = sqlite3_step(stmt);
+
+    if (result == SQLITE_ROW) {
+        const unsigned char* name =
+            sqlite3_column_text(stmt, 0);
+
+        std::string cardName =
+            name ? reinterpret_cast<const char*>(name)
+                 : "Unknown Card";
+
+        sqlite3_finalize(stmt);
+        return cardName;
+    }
+
+    std::cerr << "SQL Lookup Error for ID "
+              << cardId << ": "
+              << sqlite3_errmsg(db)
+              << " (result " << result << ")"
+              << std::endl;
+
+    sqlite3_finalize(stmt);
+    return "Unknown Card";
+}
+
+    ~CardDatabase() {
+        if (db) {
+            sqlite3_close(db);
+        }
+    }
+};
+
 std::string ReadFile(const std::string& path) {
     std::ifstream file(path, std::ios::binary);
 
@@ -354,7 +412,6 @@ void load_deck(std::vector<std::vector<uint32_t>> deck, uint32_t player, OCG_Due
     std::vector<int> main_order = initial_shuffle(deck[0].size());
     std::vector<int> extra_order = initial_shuffle(deck[1].size());
     for(uint32_t i = 0; i < deck[0].size(); ++i){
-        std::cout << main_order[i] << std::endl;
         OCG_NewCardInfo card{};
 
         card.team = player;

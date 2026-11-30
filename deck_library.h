@@ -46,3 +46,26 @@ const std::vector<std::vector<uint32_t>> YUGI_KAIBA_BEAT = {
     },
     {},
 };
+
+const std::vector<std::vector<uint32_t>> PLUNDER_PATROL = {
+    {
+        31374201,             //Whitebeard, the Plunder Patroll Helm
+        31374201,             //Whitebeard, the Plunder Patroll Helm
+        31374201,             //Whitebeard, the Plunder Patroll Helm
+        68769900,             //Redbeard, the Plunder Patroll Matey
+        68769900,             //Redbeard, the Plunder Patroll Matey
+        68769900,             //Redbeard, the Plunder Patroll Matey
+    },
+    {
+
+    },
+};
+
+const std::vector<std::vector<uint32_t>> EARTH_MACHINE = {
+    {
+        
+    },
+    {
+
+    },
+};
