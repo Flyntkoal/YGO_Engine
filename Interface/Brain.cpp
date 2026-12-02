@@ -40,46 +40,54 @@ public:
     }
 
     std::string GetCardName(int cardId) {
-    const char* sql =
-        "SELECT name FROM texts WHERE id = ?;";
+        const char* sql = "SELECT name FROM texts WHERE id = ?;";
+        //const char* sql = "SELECT atk FROM datas WHERE id = ?;";
 
-    sqlite3_stmt* stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
 
-    int result = sqlite3_prepare_v2(
-        db, sql, -1, &stmt, nullptr
-    );
+        int result = sqlite3_prepare_v2(
+            db, sql, -1, &stmt, nullptr
+        );
 
-    if (result != SQLITE_OK) {
-        std::cerr << "SQL Prepare Error: "
-                  << sqlite3_errmsg(db) << std::endl;
-        return "Unknown Card";
-    }
+        if (result != SQLITE_OK) {
+            std::cerr << "SQL Prepare Error: "
+                    << sqlite3_errmsg(db) << std::endl;
+            return "Unknown Card";
+        }
 
-    sqlite3_bind_int(stmt, 1, cardId);
+        sqlite3_bind_int(stmt, 1, cardId);
 
-    result = sqlite3_step(stmt);
+        result = sqlite3_step(stmt);
 
-    if (result == SQLITE_ROW) {
-        const unsigned char* name =
-            sqlite3_column_text(stmt, 0);
+        if (result == SQLITE_ROW) {
+            const unsigned char* name =
+                sqlite3_column_text(stmt, 0);
 
-        std::string cardName =
-            name ? reinterpret_cast<const char*>(name)
-                 : "Unknown Card";
+            std::string cardName =
+                name ? reinterpret_cast<const char*>(name)
+                    : "Unknown Card";
+
+            sqlite3_finalize(stmt);
+            return cardName;
+        }
+
+        //for data rules
+        /*if (result == SQLITE_ROW) {
+            int atk = sqlite3_column_int(stmt, 0);
+
+            sqlite3_finalize(stmt);
+            return atk;
+        }*/
+
+        std::cerr << "SQL Lookup Error for ID "
+                << cardId << ": "
+                << sqlite3_errmsg(db)
+                << " (result " << result << ")"
+                << std::endl;
 
         sqlite3_finalize(stmt);
-        return cardName;
+        return "Unknown Card";
     }
-
-    std::cerr << "SQL Lookup Error for ID "
-              << cardId << ": "
-              << sqlite3_errmsg(db)
-              << " (result " << result << ")"
-              << std::endl;
-
-    sqlite3_finalize(stmt);
-    return "Unknown Card";
-}
 
     ~CardDatabase() {
         if (db) {
@@ -367,6 +375,8 @@ OCG_Duel create_duel(DuelContext& context)
     options.seed[1] = 67890;
     options.seed[2] = 11111;
     options.seed[3] = 22222;
+
+    options.flags = DUEL_1ST_TURN_DRAW;
 
     options.team1 = Player_one;
     options.team2 = Player_two;

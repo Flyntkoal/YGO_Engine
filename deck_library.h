@@ -55,9 +55,57 @@ const std::vector<std::vector<uint32_t>> PLUNDER_PATROL = {
         68769900,             //Redbeard, the Plunder Patroll Matey
         68769900,             //Redbeard, the Plunder Patroll Matey
         68769900,             //Redbeard, the Plunder Patroll Matey
+        55349375,             //Bluebeard, the Plunder Patroll Shipwright
+        55349375,             //Bluebeard, the Plunder Patroll Shipwright
+        55349375,             //Bluebeard, the Plunder Patroll Shipwright
+        81344070,             //Goldenhair, the Newest Plunder Patroll
+        81344070,             //Goldenhair, the Newest Plunder Patroll
+        81344070,             //Goldenhair, the Newest Plunder Patroll
+        91642007,             //Blackeyes, the Plunder Patroll Seaguide
+        91642007,             //Blackeyes, the Plunder Patroll Seaguide
+        91642007,             //Blackeyes, the Plunder Patroll Seaguide
+        14558127,             //Ash Blossom & Joyous Spring
+        14558127,             //Ash Blossom & Joyous Spring
+        14558127,             //Ash Blossom & Joyous Spring
+        38814750,             //PSY-Framegear Gamma
+        38814750,             //PSY-Framegear Gamma
+        38814750,             //PSY-Framegear Gamma
+        49036338,             //PSY-Frame Driver
+        93031067,             //Plunder Patroll Shipyarrrd
+        93031067,             //Plunder Patroll Shipyarrrd
+        93031067,             //Plunder Patroll Shipyarrrd
+        80621422,             //Emblem of the Plunder Patroll
+        80621422,             //Emblem of the Plunder Patroll
+        80621422,             //Emblem of the Plunder Patroll
+        44227727,             //Plunder Patroll Shipshape Ships Shipping
+        73628505,             //Terraforming
+        35261759,             //Pot of Desires
+        35261759,             //Pot of Desires
+        35261759,             //Pot of Desires
+        81439173,             //Foolish Burial
+        20426176,             //Plunder Patroll Booty
+        20426176,             //Plunder Patroll Booty
+        20426176,             //Plunder Patroll Booty
+        10045474,             //Infinite Impermenance
+        10045474,             //Infinite Impermenance
+        10045474,             //Infinite Impermenance
     },
     {
-
+        18832779,             //Plunder Patrollship Lys
+        18832779,             //Plunder Patrollship Lys
+        18832779,             //Plunder Patrollship Lys
+        94253655,             //Plunder Patrollship Brann
+        94253655,             //Plunder Patrollship Brann
+        20248754,             //Plunder Patrollship Moerk
+        20248754,             //Plunder Patrollship Moerk
+        440556,               //Bahamut Shark
+        90809975,             //Toadally Awesome
+        67647362,             //Blackbeard, The Plunder Patroll Captain
+        67647362,             //Blackbeard, The Plunder Patroll Captain
+        67647362,             //Blackbeard, The Plunder Patroll Captain
+        60303245,             //Salamangreat Almiraj
+        86066372,             //Accesscode Talker
+        38342335,             //Knightmare Unicorn
     },
 };
 
